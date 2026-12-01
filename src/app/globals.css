@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  /* in px, so a layout belongs to a screen size and not to the reader's font size */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-mist: #e6f1ef;
+  --color-water: #9dd0c8;
+  --color-red: #6e1026;
+  --color-ink: #2b2829;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+  --font-display: var(--font-ysabeau), ui-sans-serif, sans-serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.2, 1);
+}
+
+/* --bar: the tab bar at the bottom of phones and tablets */
+:root { --header: 4.375rem; --bar: calc(3.75rem + env(safe-area-inset-bottom)); }
+@media (min-width: 640px) { :root { --bar: calc(3.25rem + env(safe-area-inset-bottom)); } }
+@media (min-width: 1024px) { :root { --bar: 0px; } }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 2px); background: var(--color-white); }
+  body { font-family: var(--font-sans); color: var(--color-ink); font-size: 1.0625rem; line-height: 1.55; overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; }
+  .font-display, h2, h3 { font-variant-numeric: lining-nums; }
+  number-flow-react { --number-flow-mask-height: 0.08em; }
+  h2 { font-weight: 700; font-size: clamp(2.1rem, 4.4vw, 3.6rem); line-height: 1.02; letter-spacing: -0.02em; color: var(--color-red); }
+  p { text-wrap: pretty; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--color-red); outline-offset: 3px; border-radius: 4px; }
+  .on-dark :focus-visible { outline-color: var(--color-white); }
+  ::selection { background: var(--color-water); color: var(--color-ink); }
+}
+
+/* Text never changes colour on scroll, hover or press: only fills, underlines and position react. */
+@layer components {
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+    min-height: 3rem; padding: 0 1.35rem; border-radius: 99px; font-weight: 600; white-space: nowrap;
+    background: var(--color-red); color: var(--color-white);
+    transition: background-color 0.25s, transform 0.25s var(--ease-soft), box-shadow 0.25s;
+  }
+  .btn:hover { background: #57091c; box-shadow: 0 6px 18px rgb(110 16 38 / 0.28); transform: translateY(-1px); }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible { border-radius: 99px; }
+  .btn-line { background: var(--color-white); color: var(--color-red); box-shadow: inset 0 0 0 1.5px var(--color-red); }
+  .btn-line:hover { background: var(--color-mist); box-shadow: inset 0 0 0 2.5px var(--color-red); }
+  .link { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 4px; transition: text-underline-offset 0.2s; }
+  .link:hover { text-underline-offset: 7px; }
+  .shell { padding-inline: clamp(1.25rem, 4vw, 4.5rem); }
+}
+
+/* rooms: horizontal accordion on desktop */
+.room-col { flex: 1 1 0; min-width: 0; transition: flex-grow 0.6s var(--ease-soft), background-color 0.4s; }
+.room-col[data-open="true"] { flex-grow: var(--open-grow, 4.6); }
+.room-body { opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0.2s; }
+.room-col[data-open="true"] .room-body { opacity: 1; visibility: visible; transition: opacity 0.35s 0.28s, visibility 0s 0.28s; }
+
+.room-pitch { animation: appear 0.35s 0.4s both; }
+@keyframes appear { from { opacity: 0; } }
+
+/* a ring that invites a click on the rooms */
+@keyframes beacon { from { transform: scale(0.8); opacity: 0.9; } to { transform: scale(2); opacity: 0; } }
+.beacon::before { content: ""; position: absolute; inset: 0; border-radius: 99px; border: 2px solid var(--color-white); animation: beacon 2.2s var(--ease-soft) infinite; }
+
+/* map */
+.maplibregl-map { font-family: var(--font-sans) !important; }
+.maplibregl-ctrl-attrib { background: rgb(255 255 255 / 0.85) !important; }
+.maplibregl-cooperative-gesture-screen { background: rgb(43 40 41 / 0.6) !important; }
+/* in the arch the top corners are cut away, so the controls sit above the credit line */
+.arch .maplibregl-ctrl-bottom-left { bottom: 2rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0ms !important; }
+}
