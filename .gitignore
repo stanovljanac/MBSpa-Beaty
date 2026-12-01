@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+next-env.d.ts
+.vercel
+.env*
+.playwright-mcp
+*.tsbuildinfo
+__pycache__
+# copied from node_modules before every dev and build
+public/maplibre
