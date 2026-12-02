@@ -117,7 +117,7 @@ export const t = {
     mapLabel: "Map showing MB Spa & Beauty",
     offline: "The map could not load. The address opens in Google Maps.",
   },
-  footer: { demo: "MB Spa & Beauty is a demo. Website by" },
+  footer: { credit: "Website by" },
 };
 
 export const GALLERY = [
