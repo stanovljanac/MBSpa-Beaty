@@ -50,8 +50,9 @@ export function Header() {
               <a key={id} href={`#${id}`} aria-current={at === i ? "true" : undefined} className={cn("decoration-2 underline-offset-8 hover:underline", at === i && "underline")}>{label}</a>
             ))}
           </nav>
-          <a href={TEL} className="btn max-sm:!min-h-11 max-sm:!gap-2 max-sm:!px-[clamp(11px,3.6vw,18px)] max-sm:text-[clamp(13px,3.75vw,1rem)]">
-            <Phone size={17} aria-hidden className="max-[379px]:hidden" />
+          {/* from 640 up 10 % smaller than the other buttons; on phones it keeps its 44 px touch height */}
+          <a href={TEL} className="btn max-sm:!min-h-11 max-sm:!gap-2 max-sm:!px-[clamp(11px,3.6vw,18px)] max-sm:text-[clamp(13px,3.75vw,1rem)] sm:min-h-[2.7rem] sm:gap-[0.5rem] sm:px-[1.215rem] sm:text-[0.95625rem]">
+            <Phone size={17} aria-hidden className="max-[379px]:hidden sm:size-[15.3px]" />
             {t.cta.call}
           </a>
         </div>
