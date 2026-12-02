@@ -13,8 +13,8 @@ export default function Page() {
       <main>
         <Hero />
         <Rooms />
-        <Why />
         <Inside />
+        <Why />
         <Visit />
       </main>
       <Footer />

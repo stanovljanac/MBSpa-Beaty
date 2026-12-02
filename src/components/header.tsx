@@ -8,8 +8,8 @@ import { Logo } from "./logo";
 
 const LINKS = [
   { id: "house", label: t.nav.rooms, Icon: Flower2 },
-  { id: "why", label: t.nav.why, Icon: BadgeCheck },
   { id: "inside", label: t.nav.inside, Icon: Images },
+  { id: "why", label: t.nav.why, Icon: BadgeCheck },
   { id: "visit", label: t.nav.visit, Icon: MapPin },
 ];
 

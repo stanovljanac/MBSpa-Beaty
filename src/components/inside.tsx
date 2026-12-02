@@ -40,8 +40,9 @@ export function Inside() {
   const [score, setScore] = useState(1);
   useEffect(() => { if (seen) setScore(4.9); }, [seen]);
 
+  // no bottom padding: the next section brings its own space
   return (
-    <section id="inside" className="overflow-hidden py-[clamp(4rem,8vw,7rem)]">
+    <section id="inside" className="overflow-hidden pt-[clamp(4rem,8vw,7rem)]">
       <div className="shell">
         <h2>{t.inside.title}</h2>
       </div>

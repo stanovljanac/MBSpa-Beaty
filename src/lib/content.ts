@@ -63,15 +63,15 @@ export const t = {
     } as Record<RoomId, Room>,
   },
   why: {
-    title: "The usual visit, and ours",
-    left: "A usual visit",
+    title: "Why guests come back",
+    left: "Elsewhere",
     right: "At MB",
     rows: [
-      ["A full waiting room", "Your room is ready when you arrive"],
-      ["The hour starts at the door", "The hour starts when you lie down"],
-      ["A new therapist every time", "The same therapist, every visit"],
-      ["Pool and sauna cost extra", "An hour of pool and sauna included"],
-      ["Extras you find at the till", "Every price agreed before we start"],
+      ["Waiting in the lobby", "Your room is ready when you arrive"],
+      ["The clock starts at the door", "Your hour starts when you lie down"],
+      ["A new face every visit", "The same therapist every time"],
+      ["Pool and sauna cost extra", "Pool and sauna free with any treatment"],
+      ["Surprise extras at the till", "Every price agreed before we start"],
     ],
   },
   inside: {
