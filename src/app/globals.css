@@ -74,8 +74,6 @@
 .maplibregl-map { font-family: var(--font-sans) !important; }
 .maplibregl-ctrl-attrib { background: rgb(255 255 255 / 0.85) !important; }
 .maplibregl-cooperative-gesture-screen { background: rgb(43 40 41 / 0.6) !important; }
-/* in the arch the top corners are cut away, so the controls sit above the credit line */
-.arch .maplibregl-ctrl-bottom-left { bottom: 2rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

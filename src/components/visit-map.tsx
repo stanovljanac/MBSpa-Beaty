@@ -16,8 +16,6 @@ import { cn } from "@/lib/utils";
 export type MapTone = { land: string; building: string; park: string; rail: string; water: string };
 /** Greens and blues, next to the blue panel. */
 export const COOL: MapTone = { land: "#EDF3F1", building: "#DCE7E4", park: "#D3E7DF", rail: "#C3D5D1", water: C.water };
-/** Plaster tones, inside the red arch. */
-export const PLASTER: MapTone = { land: "#F3EFED", building: "#E5DDDB", park: "#DFE6DC", rail: "#D8CCCA", water: "#CFDCDA" };
 
 function repaint(map: MLMap, tone: MapTone) {
   for (const l of map.getStyle().layers) {
